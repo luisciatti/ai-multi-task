@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "{{PROJECT_NAME}}",
+    "slug": "{{PROJECT_SLUG}}",
+    "repoUrl": "{{REPO_URL}}",
+    "baseBranch": "{{BASE_BRANCH}}",
+    "branchPattern": "{{BRANCH_PATTERN}}",
+    "languages": "{{LANGUAGES}}",
+    "frameworks": "{{FRAMEWORKS}}",
+    "packageManager": "{{PACKAGE_MANAGER}}",
+    "commands": {
+      "install": "{{INSTALL_COMMAND}}",
+      "build": "{{BUILD_COMMAND}}",
+      "test": "{{TEST_COMMAND}}",
+      "testSingle": "{{TEST_SINGLE_COMMAND}}",
+      "lint": "{{LINT_COMMAND}}",
+      "typecheck": "{{TYPECHECK_COMMAND}}",
+      "e2e": "{{E2E_COMMAND}}",
+      "runLocal": "{{RUN_LOCAL_COMMAND}}",
+      "deploy": "{{DEPLOY_COMMAND}}"
+    },
+    "ticketTool": {
+      "name": "{{TICKET_TOOL}}",
+      "guide": "{{TICKET_GUIDE}}",
+      "workspace": "{{TICKET_WORKSPACE}}",
+      "project": "{{TICKET_PROJECT}}",
+      "keyPattern": "{{CARD_KEY_PATTERN}}"
+    },
+    "specTool": {
+      "name": "{{SPEC_TOOL}}"
+    },
+    "codeHost": {
+      "name": "{{CODE_HOST}}",
+      "cli": "{{CODE_HOST_CLI}}"
+    },
+    "qaProductGuides": "{{QA_PRODUCT_GUIDES}}"
+  },
+  "scripts": {
+    "agents": "{{AGENTS_SCRIPT}}",
+    "authAdmin": "{{AUTH_ADMIN_SCRIPT}}"
+  },
+  "sandbox": {
+    "namePrefix": "{{PROJECT_SLUG}}-agents",
+    "defaultEngine": "claude",
+    "memory": "auto",
+    "cpus": 0,
+    "worktreesRoot": "/home/agent/worktrees",
+    "networkAllowHosts": [
+      "{{PACKAGE_REGISTRY_HOSTS}}"
+    ],
+    "localHostPorts": [],
+    "networkAllowHostsByEngine": {
+      "claude": [
+        "api.anthropic.com:443",
+        "a-api.anthropic.com:443"
+      ],
+      "open-code": [
+        "api.freellmapi.com:443",
+        "freellmapi.com:443"
+      ],
+      "gpt": [
+        "api.openai.com:443"
+      ],
+      "codex": [
+        "api.openai.com:443"
+      ]
+    },
+    "productionHosts": [
+      "{{PRODUCTION_HOSTS}}"
+    ],
+    "worktreesRootNote": "Disco interno do sandbox. O mount do host pode nao honrar rename, hardlink ou symlink exigidos por gerenciadores de pacotes; nao instale dependencias nem meca a partir dele."
+  },
+  "capacity": {
+    "maxAgentsIncludingCoordinator": 10,
+    "developerWip": 3,
+    "qaWip": 2,
+    "reviewerWip": 2
+  },
+  "authBroker": {
+    "serverName": "{{AUTH_BROKER_MCP}}",
+    "tools": {
+      "profiles": "{{AUTH_PROFILES_TOOL}}",
+      "login": "{{AUTH_LOGIN_TOOL}}",
+      "dispose": "{{AUTH_DISPOSE_TOOL}}"
+    },
+    "sessionTtlMinutes": 60
+  },
+  "qaRuntime": {
+    "uiAutomationTool": "{{UI_AUTOMATION_TOOL}}",
+    "uiAutomationVersion": "{{UI_AUTOMATION_VERSION}}",
+    "target": "{{UI_AUTOMATION_TARGET}}"
+  },
+  "mcp": {
+    "requiredRemoteServers": [
+      {
+        "name": "{{TICKET_MCP_NAME}}",
+        "displayName": "{{TICKET_TOOL}}",
+        "url": "{{TICKET_MCP_URL}}"
+      },
+      {
+        "name": "{{SPEC_MCP_NAME}}",
+        "displayName": "{{SPEC_TOOL}}",
+        "url": "{{SPEC_MCP_URL}}"
+      }
+    ]
+  },
+  "models": {
+    "claude": {
+      "coordinator": "opus",
+      "developer": "opus",
+      "qa": "opus",
+      "reviewer": "opus"
+    },
+    "codex": {
+      "coordinator": "{{CODEX_MODEL_COORDINATOR}}",
+      "developer": "{{CODEX_MODEL_DEVELOPER}}",
+      "qa": "{{CODEX_MODEL_QA}}",
+      "reviewer": "{{CODEX_MODEL_REVIEWER}}"
+    },
+    "open-code": {
+      "coordinator": "{{OPENCODE_MODEL_COORDINATOR}}",
+      "developer": "{{OPENCODE_MODEL_DEVELOPER}}",
+      "qa": "{{OPENCODE_MODEL_QA}}",
+      "reviewer": "{{OPENCODE_MODEL_REVIEWER}}"
+    },
+    "gpt": {
+      "coordinator": "{{GPT_MODEL_COORDINATOR}}",
+      "developer": "{{GPT_MODEL_DEVELOPER}}",
+      "qa": "{{GPT_MODEL_QA}}",
+      "reviewer": "{{GPT_MODEL_REVIEWER}}"
+    }
+  }
+}
