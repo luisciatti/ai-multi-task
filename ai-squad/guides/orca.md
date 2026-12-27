@@ -26,16 +26,22 @@ estado do **card** (`DEV_READY`, `QA_APPROVED`...) continua no PR e em
 2. **Settings → Agents → Agent Permissions**: troque para **Manual** ou
    **Auto**. O padrão do Orca abre os agentes sem pedir permissão, e uma
    worktree separa arquivos, mas não isola a máquina.
-3. **Settings → Experimental**: ligue a orquestração. Depois instale as skills
-   que ensinam os agentes a usá-la:
+3. **Settings → General → Orca CLI**: registre o comando `orca`. Em um terminal
+   novo, com o Orca aberto, confira a conexão e instale as skills que ensinam os
+   agentes a usar a orquestração:
 
    ```sh
-   npx skills add https://github.com/stablyai/orca --skill orca-cli --global
-   npx skills add https://github.com/stablyai/orca --skill orchestration --global
+   orca status --json
+   orca skills install --skill orca-cli --skill orchestration
    ```
 
-4. **Add project** e escolha a pasta do repositório. O `orca.yaml` e o
+4. Adicione o repositório e veja quais CLIs o Orca encontrou. O `orca.yaml` e o
    `.worktreeinclude` da raiz são lidos automaticamente.
+
+   ```sh
+   orca repo add --path <caminho absoluto do repositório> --json
+   orca agent installed --json
+   ```
 
 ## Condução
 
