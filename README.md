@@ -10,7 +10,7 @@ independentes.
 |---|---|---|
 | **Claude Code** | `.claude/agents/` | Agentes com modelo Opus |
 | **Codex (GPT)** | `.codex/` | Subagentes do Codex CLI |
-| **OpenCode (Freellmapi)** | `.opencode/` | Router Auto via Freellmapi |
+| **OpenCode (FreeLLMAPI)** | `.opencode/` | Roteador local em `localhost:3001` |
 
 ## Estrutura
 
@@ -59,10 +59,12 @@ codex
 ### OpenCode (Freellmapi)
 
 ```bash
-export FREELLMAPI_API_KEY=...
+export FREELLMAPI_API_KEY=freellmapi-...   # PowerShell: $env:FREELLMAPI_API_KEY = "..."
 opencode
-# Modelo: Auto (router) via Freellmapi
 ```
+
+O FreeLLMAPI precisa estar aberto na sua máquina; veja
+[`.opencode/README.md`](.opencode/README.md).
 
 ## Fluxo da esteira
 

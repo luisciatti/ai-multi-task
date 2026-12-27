@@ -1,22 +1,17 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "default_agent": "coordinator",
   "provider": {
     "freellmapi": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Freellmapi",
       "options": {
-        "baseURL": "https://api.freellmapi.com/v1",
+        "baseURL": "http://localhost:3001/v1",
         "apiKey": "{env:FREELLMAPI_API_KEY}"
       },
       "models": {
         "auto": {
           "name": "Auto (router)"
-        },
-        "claude-sonnet": {
-          "name": "Claude Sonnet (via Freellmapi)"
-        },
-        "gpt": {
-          "name": "GPT (via Freellmapi)"
         }
       }
     }
@@ -30,21 +25,32 @@
     },
     "developer": {
       "description": "Implementa um card autorizado em worktree exclusivo com testes e Draft PR para os gates.",
-      "mode": "primary",
+      "mode": "subagent",
       "model": "freellmapi/auto",
-      "prompt": "{file:./prompts/developer.md}"
+      "prompt": "{file:./prompts/developer.md}",
+      "permission": {
+        "task": "deny"
+      }
     },
     "qa": {
       "description": "Valida independentemente o card inteiro no SHA entregue, com evidências sanitizadas em worktree própria.",
-      "mode": "primary",
+      "mode": "subagent",
       "model": "freellmapi/auto",
-      "prompt": "{file:./prompts/qa.md}"
+      "prompt": "{file:./prompts/qa.md}",
+      "permission": {
+        "edit": "deny",
+        "task": "deny"
+      }
     },
     "reviewer": {
       "description": "Code review independente e impeditivo: correção, arquitetura, contratos, testes e segurança.",
-      "mode": "primary",
+      "mode": "subagent",
       "model": "freellmapi/auto",
-      "prompt": "{file:./prompts/reviewer.md}"
+      "prompt": "{file:./prompts/reviewer.md}",
+      "permission": {
+        "edit": "deny",
+        "task": "deny"
+      }
     }
   }
 }
