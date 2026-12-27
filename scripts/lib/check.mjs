@@ -69,6 +69,28 @@ export function checkContracts(root) {
   return issues;
 }
 
+/** Papéis de portão avaliam a entrega; não podem ter ferramenta de edição. */
+const GATE_ROLES = ['qa', 'reviewer'];
+
+export function checkClaude(root) {
+  return ROLES.flatMap((role) => {
+    const path = `.claude/agents/${role}.md`;
+    const header = read(root, path)?.match(/^---\n([\s\S]*?)\n---/)?.[1];
+    if (header === undefined) return [error(`${path} ausente ou sem frontmatter`)];
+    const field = (name) => header.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'))?.[1].trim() ?? '';
+    const issues = [];
+    if (field('name') !== role) issues.push(error(`${path}: name deve ser "${role}"`));
+    if (!field('description')) issues.push(error(`${path}: description ausente`));
+    if (GATE_ROLES.includes(role)) {
+      const blocked = field('disallowedTools').split(',').map((tool) => tool.trim());
+      for (const tool of ['Write', 'Edit']) {
+        if (!blocked.includes(tool)) issues.push(error(`${path}: disallowedTools deve bloquear ${tool}`));
+      }
+    }
+    return issues;
+  });
+}
+
 function markdownFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     if (entry.isDirectory()) return IGNORED_DIRS.has(entry.name) ? [] : markdownFiles(join(directory, entry.name));
@@ -87,5 +109,5 @@ export function checkLinks(root) {
 }
 
 export function checkAll(root, options) {
-  return [...checkRuntime(root, options), ...checkContracts(root), ...checkLinks(root)];
+  return [...checkRuntime(root, options), ...checkContracts(root), ...checkClaude(root), ...checkLinks(root)];
 }

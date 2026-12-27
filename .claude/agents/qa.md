@@ -2,6 +2,7 @@
 name: qa
 description: Valida independentemente o card inteiro no SHA entregue, de ponta a ponta, com evidências sanitizadas. Use quando houver DEV_READY(SHA) do dev.
 model: opus
+disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
 # Papel: QA

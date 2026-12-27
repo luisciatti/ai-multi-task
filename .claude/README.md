@@ -11,12 +11,28 @@ Agentes da esteira multiagente para o Claude Code, em `.claude/agents/`:
 
 ## Uso
 
-1. Abra o Claude Code na raiz deste repositório.
-2. Autorize o escopo com o Coordenador — ele conduz a fila; os demais papéis
-   são invocados por ele via Task.
-3. Os contratos completos ficam em [`../ai-squad/`](../ai-squad/)
-   (`workflow.md`, `roles/`, `runtime.json`). Estes arquivos apenas apontam
-   para eles; **não duplicam regras**.
+```bash
+claude --agent coordinator
+```
+
+O Coordenador conduz a fila e chama os demais papéis como subagentes. Os
+contratos completos ficam em [`../ai-squad/`](../ai-squad/) (`workflow.md`,
+`roles/`, `runtime.json`); estes arquivos apenas apontam para eles e **não
+duplicam regras**. Depois de alterar um agente, reinicie o Claude Code.
+
+## Separação de papéis
+
+`disallowedTools` tira de cada papel o que o contrato proíbe:
+
+| Agente | Bloqueado | Motivo |
+|---|---|---|
+| Coordenador | `Edit` | não implementa; `Write` fica para os registros em `.agent-runtime/` |
+| Desenvolvedor | `Agent` | não delega o card |
+| QA e Reviewer | `Write`, `Edit`, `Agent` | não corrigem a entrega que avaliam |
+
+O bloqueio vale para as ferramentas de edição. O QA e o Reviewer ainda têm
+`Bash`, necessário para build e testes, então a regra de não alterar código
+continua dependendo também do contrato.
 
 ## Modelos
 

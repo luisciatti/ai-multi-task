@@ -43,3 +43,10 @@ test('.agent-runtime precisa estar no .gitignore', (t) => {
   edit(root, '.gitignore', (text) => text.replace('.agent-runtime/', ''));
   assert.ok(errorsOf(checkAll(root)).some((message) => message.includes('.agent-runtime')));
 });
+
+test('QA do Claude sem bloqueio de edição é erro', (t) => {
+  const root = copyRepo(t);
+  edit(root, '.claude/agents/qa.md', (text) => text.replace(/^disallowedTools:.*\n/m, ''));
+  const errors = errorsOf(checkAll(root));
+  assert.ok(errors.includes('.claude/agents/qa.md: disallowedTools deve bloquear Edit'));
+});

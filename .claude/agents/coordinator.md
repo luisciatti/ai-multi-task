@@ -2,6 +2,7 @@
 name: coordinator
 description: Conduz a fila de engenharia da esteira multiagente. Use quando o operador autorizar uma fila de cards ou pedir status da operação.
 model: opus
+disallowedTools: Edit, NotebookEdit
 ---
 
 # Papel: Coordenador

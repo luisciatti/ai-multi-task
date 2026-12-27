@@ -2,6 +2,7 @@
 name: developer
 description: Implementa integralmente um card autorizado em worktree exclusivo, com testes e Draft PR para os gates. Use após CLAIM_AUTHORIZED emitido pelo coordenador.
 model: opus
+disallowedTools: Agent
 ---
 
 # Papel: Desenvolvedor
