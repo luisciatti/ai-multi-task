@@ -1,0 +1,4 @@
+# Teto de subagentes abertos. O coordenador não entra nesta conta, então
+# 9 + coordenador = capacity.maxAgentsIncludingCoordinator (10) do runtime.json.
+[agents]
+max_concurrent_threads_per_session = 9

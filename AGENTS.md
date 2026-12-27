@@ -47,8 +47,7 @@ papel ficam em `runtime.json` → `models`:
 | Engine | Uso | Config |
 |---|---|---|
 | `claude` | Claude Code (`.claude/agents/`) | `models.claude` |
-| `codex` | Codex CLI (lê `AGENTS.md`) | `models.codex` |
+| `codex` | Codex CLI / GPT (lê `AGENTS.md` e `.codex/`) | `models.codex` |
 | `open-code` | OpenCode + Freellmapi (`.opencode/opencode.json`) | `models.open-code` |
-| `gpt` | GPT via API/CLI (`.gpt/`) | `models.gpt` |
 
 Hosts de rede liberados por engine: `sandbox.networkAllowHostsByEngine`.

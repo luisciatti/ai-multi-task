@@ -91,6 +91,18 @@ export function checkClaude(root) {
   });
 }
 
+export function checkCodex(root) {
+  // O coordenador é a própria sessão do Codex; só os demais viram subagentes.
+  return ROLES.filter((role) => role !== 'coordinator').flatMap((role) => {
+    const path = `.codex/agents/${role}.toml`;
+    const text = read(root, path);
+    if (text === null) return [error(`${path} ausente`)];
+    return ['name', 'description', 'developer_instructions']
+      .filter((key) => !new RegExp(`^${key} = \\S`, 'm').test(text))
+      .map((key) => error(`${path}: campo obrigatório ${key} ausente`));
+  });
+}
+
 function markdownFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     if (entry.isDirectory()) return IGNORED_DIRS.has(entry.name) ? [] : markdownFiles(join(directory, entry.name));
@@ -109,5 +121,11 @@ export function checkLinks(root) {
 }
 
 export function checkAll(root, options) {
-  return [...checkRuntime(root, options), ...checkContracts(root), ...checkClaude(root), ...checkLinks(root)];
+  return [
+    ...checkRuntime(root, options),
+    ...checkContracts(root),
+    ...checkClaude(root),
+    ...checkCodex(root),
+    ...checkLinks(root),
+  ];
 }

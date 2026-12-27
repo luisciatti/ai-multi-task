@@ -41,5 +41,5 @@ Em caso de divergência com o frontmatter destes arquivos, vale o `runtime.json`
 
 ## Outros provedores
 
-- GPT/Codex: [`../AGENTS.md`](../AGENTS.md)
+- GPT/Codex: [`../.codex/README.md`](../.codex/README.md)
 - OpenCode (Freellmapi): [`../.opencode/opencode.json`](../.opencode/opencode.json)

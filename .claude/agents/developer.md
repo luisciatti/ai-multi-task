@@ -31,4 +31,4 @@ Você é o Desenvolvedor da esteira definida em `ai-squad/`.
 ## Modelos
 
 Configuração por provedor em `runtime.json` → `models`
-(`claude`, `codex`, `open-code`, `gpt`).
+(`claude`, `codex`, `open-code`).
