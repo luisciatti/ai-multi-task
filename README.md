@@ -23,7 +23,7 @@ ai-multi-task/
 │  ├─ roles/            # Papéis: coordinator, developer, qa, reviewer
 │  ├─ guides/           # Guias técnicos: jira, azure-devops, medicao, etc.
 │  ├─ bootstrap.md      # Script de inicialização do coordinator
-│  └─ README.md         # Docação da pasta
+│  └─ README.md         # Documentação da pasta
 ├─ AGENTS.md            # Instruções para GPT/Codex
 ├─ .claude/             # Config Claude Code
 │  └─ agents/           # Agentes (coordinator.md, developer.md, qa.md, reviewer.md)
@@ -33,9 +33,13 @@ ai-multi-task/
 ├─ .codex/              # Config Codex (GPT)
 │  ├─ config.toml       # Teto de subagentes
 │  └─ agents/           # developer.toml, qa.toml, reviewer.toml
+├─ scripts/squad.mjs    # Instala (init) e valida (check) a esteira
+├─ templates/           # Modelo de valores por projeto
+├─ projects/            # Valores de cada projeto que usa a esteira
+├─ tests/               # Testes do CLI (node --test)
 ├─ .github/
 │  └─ workflows/
-│     └─ ci.yml          # CI: validação de workflow
+│     └─ ci.yml          # CI: valida e testa em Linux e Windows
 └─ PROJECT_PLAN.md      # Plano de implementação
 ```
 
@@ -65,6 +69,17 @@ opencode
 
 O FreeLLMAPI precisa estar aberto na sua máquina; veja
 [`.opencode/README.md`](.opencode/README.md).
+
+## Usar em um projeto
+
+Instale a esteira no repositório do projeto e valide (Node 20.11+, sem `npm install`):
+
+```bash
+node scripts/squad.mjs init ../meu-projeto --config projects/meu-projeto.json
+node scripts/squad.mjs check ../meu-projeto --strict
+```
+
+Passo a passo em [`projects/README.md`](projects/README.md).
 
 ## Fluxo da esteira
 

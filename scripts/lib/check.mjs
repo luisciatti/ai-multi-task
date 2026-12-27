@@ -1,10 +1,11 @@
 // Verificações da esteira. Cada função devolve uma lista de { level, message }.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
 export const ROLES = ['coordinator', 'developer', 'qa', 'reviewer'];
 
-const IGNORED_DIRS = new Set(['.git', 'node_modules', '.agent-runtime', 'worktrees']);
+/** Só o que a esteira instala: links dos outros documentos do projeto não são assunto dela. */
+const SQUAD_DOCS = ['ai-squad', '.claude/README.md', '.claude/agents', '.codex', '.opencode', 'AGENTS.md', 'CLAUDE.md'];
 const STATES = ['DISCOVERED', 'CLAIM_AUTHORIZED', 'DEV_READY', 'DRAFT_PR_OPEN', 'GATES_APPROVED', 'PR_READY'];
 
 const error = (message) => ({ level: 'error', message });
@@ -122,15 +123,17 @@ export function checkOpenCode(root) {
   });
 }
 
-function markdownFiles(directory) {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.isDirectory()) return IGNORED_DIRS.has(entry.name) ? [] : markdownFiles(join(directory, entry.name));
-    return entry.name.endsWith('.md') ? [join(directory, entry.name)] : [];
-  });
+function markdownFiles(path) {
+  if (!existsSync(path)) return [];
+  if (!statSync(path).isDirectory()) return path.endsWith('.md') ? [path] : [];
+  return readdirSync(path)
+    .filter((name) => name !== 'node_modules')
+    .flatMap((name) => markdownFiles(join(path, name)));
 }
 
-export function checkLinks(root) {
-  return markdownFiles(root).flatMap((file) => {
+export function checkLinks(root, paths = SQUAD_DOCS) {
+  const files = paths.flatMap((path) => markdownFiles(join(root, path)));
+  return files.flatMap((file) => {
     const text = readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
     const targets = [...text.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)].map((match) => match[1]);
     return targets
