@@ -44,7 +44,108 @@ ai-multi-task/
 └─ PROJECT_PLAN.md      # Plano de implementação
 ```
 
-## Rápido início
+## Usar com o Orca
+
+O [Orca](https://orca.dev) é o painel da esteira: abre os agentes e mostra quem
+está trabalhando, quem terminou e quem precisa de você. É gratuito e roda em
+Windows, macOS e Linux. Os comandos abaixo são para o PowerShell.
+
+### Todo dia
+
+1. Abra o Orca e clique em **main**, embaixo do projeto, na barra lateral. Não
+   use a área **Home**: lá não existe projeto nem o agente `coordinator`.
+2. Abra um terminal no **+** ao lado das abas e rode:
+
+   ```powershell
+   claude --agent coordinator
+   ```
+
+3. Confira se o topo mostra `@coordinator` e diga o que ele deve fazer. Para só
+   testar, sem mexer em nada:
+
+   > Confira a configuração e me diga o que falta, sem iniciar nenhum card.
+
+O selo **Precisa de você** na barra lateral indica um agente parado esperando
+sua resposta. No Claude, **Shift+Tab** alterna entre aprovar cada ação e o modo
+automático.
+
+### Primeira vez em um computador
+
+Você precisa de Git, Node 20.11 ou mais novo e do Claude Code.
+
+1. Instale o Orca por <https://orca.dev/download>.
+2. No Orca, em **Settings**:
+   - **General → Orca CLI**: registre o comando `orca`.
+   - **Agents → Agent Permissions**: escolha **Manual**. O padrão deixa os
+     agentes agirem sem perguntar.
+3. Em um PowerShell novo, com o Orca aberto, baixe este repositório e conecte:
+
+   ```powershell
+   git clone https://github.com/luisciatti/ai-multi-task "$HOME\orca\projects\ai-multi-task"
+   cd "$HOME\orca\projects\ai-multi-task"
+   node scripts/squad.mjs check
+
+   orca status --json
+   orca skills install --skill orca-cli --skill orchestration
+   orca repo add --path "$PWD" --json
+   orca agent installed --json
+   ```
+
+   O `check` termina com `OK: esteira válida`; o aviso de valores a preencher é
+   esperado, porque este repositório é o modelo. O último comando lista as IAs
+   que o Orca encontrou.
+4. Antes de trabalhar em um projeto real, autentique o GitHub e ligue a
+   comunicação entre os agentes. Depois feche e reabra o Orca, porque o `setx`
+   só vale para programas abertos em seguida.
+
+   ```powershell
+   gh auth login
+   setx CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS 1
+   ```
+
+### Conectar outro projeto
+
+A esteira trabalha dentro do repositório de cada projeto. Copie
+`templates/project.json` para `projects/meu-projeto.json`, preencha os valores
+([como preencher](projects/README.md)) e, na pasta deste repositório, rode:
+
+```powershell
+node scripts/squad.mjs init "C:\caminho\meu-projeto" --config projects/meu-projeto.json
+node scripts/squad.mjs check "C:\caminho\meu-projeto" --strict
+orca repo add --path "C:\caminho\meu-projeto" --json
+```
+
+Faça o commit dos arquivos criados na branch base do projeto: cada agente
+trabalha em uma cópia feita a partir do Git e só enxerga o que foi commitado.
+Depois, siga os passos de [Todo dia](#todo-dia) nesse projeto.
+
+### Conectar outras IAs
+
+O Claude sozinho já cobre todos os papéis. Para incluir Codex e OpenCode:
+
+```powershell
+npm install -g @openai/codex opencode-ai
+codex login
+```
+
+Clique em **Refresh** em **Settings → Agents** e confira com
+`orca agent installed --json`. O OpenCode também precisa do FreeLLMAPI aberto na
+sua máquina; veja [`.opencode/README.md`](.opencode/README.md).
+
+### Problemas comuns
+
+| O que aparece | O que fazer |
+|---|---|
+| `--agent 'coordinator' not found` | o terminal está na pasta errada; abra pelo **main** do projeto |
+| `Not a valid git repository` | entre na pasta do repositório antes do `orca repo add` |
+| `Login expired` | digite só `/login`, sem `run` antes, e conclua no navegador |
+| o topo mostra `@claude` | é o agente padrão; saia com `/exit` e abra com `--agent coordinator` |
+| uma IA não aparece na lista | instale e faça login nela no terminal e clique em **Refresh** |
+
+Usar IAs diferentes no mesmo card e outros cuidados:
+[`ai-squad/guides/orca.md`](ai-squad/guides/orca.md).
+
+## Rápido início sem o Orca
 
 ### Claude Code
 
@@ -81,12 +182,6 @@ node scripts/squad.mjs check ../meu-projeto --strict
 ```
 
 Passo a passo em [`projects/README.md`](projects/README.md).
-
-## Ver os agentes trabalhando
-
-O painel não é um aplicativo próprio: usamos o [Orca](https://orca.dev), que é
-gratuito e já conecta Claude Code, Codex e OpenCode. Configuração e cuidados em
-[`ai-squad/guides/orca.md`](ai-squad/guides/orca.md).
 
 ## Fluxo da esteira
 
