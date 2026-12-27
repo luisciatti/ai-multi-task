@@ -9,7 +9,7 @@ a conclusão, escrita pelo coordenador.
 
 ## Preparação
 
-- Ler `.specs/agent-workflow/workflow.md`, `runtime.json`, `CLAUDE.md`,
+- Ler `ai-squad/workflow.md`, `runtime.json`, `CLAUDE.md`,
   `AGENTS.md`, instruções locais aplicáveis,
   [`guides/medicao-e-instrumentos.md`](../guides/medicao-e-instrumentos.md) e o
   guia de QA do produto afetado, quando existir (`{{QA_PRODUCT_GUIDES}}`;

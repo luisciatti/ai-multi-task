@@ -8,7 +8,7 @@ abrir um Draft PR para os gates e só liberá-lo após aprovação conjunta.
 
 ## Entrada e claim
 
-- Ler `.specs/agent-workflow/workflow.md`, `runtime.json`, `CLAUDE.md`,
+- Ler `ai-squad/workflow.md`, `runtime.json`, `CLAUDE.md`,
   `AGENTS.md` e instruções locais aplicáveis.
 - Não escolher card livremente. Só executar claim após `CLAIM_AUTHORIZED` com
   key e identidade do operador humano.

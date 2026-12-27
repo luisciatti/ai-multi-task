@@ -1,7 +1,7 @@
 # Bootstrap da esteira
 
 Assuma o papel Coordenador e opere a esteira descrita em
-`.specs/agent-workflow/`. Leia integralmente `workflow.md`,
+`ai-squad/`. Leia integralmente `workflow.md`,
 `roles/coordinator.md`, `runtime.json`, `CLAUDE.md` e `AGENTS.md` antes de
 consultar ou alterar o quadro.
 

@@ -1,0 +1,11 @@
+# Estado operacional da esteira (workflow §14)
+.agent-runtime/
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.claude/worktrees/
+
+node_modules/

@@ -1,132 +1,30 @@
-name: CI — Validação da Esteiora Multiagente
+name: CI — Validação da Esteira Multiagente
 
 on:
   pull_request:
-    branches: [main]
-    paths:
-      - 'ai-squad/**'
-      - 'ai-squad/runtime.json'
-      - '.claude/**'
-      - '.opencode/**'
-      - '.gpt/**'
-      - 'AGENTS.md'
-      - 'README.md'
-      - 'PROJECT_PLAN.md'
-      - '.github/workflows/ci.yml'
-
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  validate-runtime:
-    runs-on: ubuntu-latest
-    name: Validar runtime.json
+  validate:
+    name: Validar (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
 
-      - name: Node.js setup
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
-      - name: Validar JSON
-        run: |
-          npx json -f ai-squad/runtime.json > /dev/null || echo "::error::runtime.json inválido"
-          npx json -f .opencode/opencode.json > /dev/null || echo "::error::.opencode/opencode.json inválido"
-          npx json -f .gpt/config.json > /dev/null || echo "::error::.gpt/config.json inválido"
-          echo "✅ JSONs válidos"
+      - name: Contratos, configuração e links
+        run: node scripts/squad.mjs check
 
-      - name: Verificar placeholders
-        run: |
-          if grep -q '{{PLACEHOLDER}}' ai-squad/runtime.json 2>/dev/null; then
-            echo "⚠️  runtime.json contém placeholders não substituídos"
-          else
-            echo "✅ runtime.json sem placeholders pendentes"
-          fi
-
-  validate-agents:
-    runs-on: ubuntu-latest
-    name: Verificar agentes Claude
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Verificar estrutura de agentes
-        run: |
-          required=("coordinator" "developer" "qa" "reviewer")
-          for role in "${required[@]}"; do
-            if [ ! -f ".claude/agents/${role}.md" ]; then
-              echo "::error::Agente .claude/agents/${role}.md ausente"
-              exit 1
-            fi
-          done
-          echo "✅ Todos os agentes Claude presentes"
-
-  validate-workflow:
-    runs-on: ubuntu-latest
-    name: Verificar workflows conhecidos
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Verificar workflow.md
-        run: |
-          if [ ! -f "ai-squad/workflow.md" ]; then
-            echo "::error::ai-squad/workflow.md ausente"
-            exit 1
-          fi
-          echo "✅ workflow.md presente"
-
-      - name: Verificar estados básicos
-        run: |
-          grep -q "DISCOVERED" ai-squad/workflow.md || { echo "::error::Estado DISCOVERED ausente"; exit 1; }
-          grep -q "DEV_READY" ai-squad/workflow.md || { echo "::error::Estado DEV_READY ausente"; exit 1; }
-          grep -q "GATES_APPROVED" ai-squad/workflow.md || { echo "::error::Estado GATES_APPROVED ausente"; exit 1; }
-          echo "✅ Estados básicos definidos"
-
-  check-markdown:
-    runs-on: ubuntu-latest
-    name: Verificar formatação markdown
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Markdown lint
-        uses: avto-dev/markdown-lint@v1
-        with:
-          files: |
-            ai-squad/workflow.md
-            ai-squad/runtime.md
-            ai-squad/README.md
-            ai-squad/roles/*.md
-            ai-squad/guides/*.md
-            README.md
-            AGENTS.md
-        fail-on-error: true
-
-  check-files:
-    runs-on: ubuntu-latest
-    name: Verificar arquivos obrigatórios
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Listar arquivos
-        run: |
-          echo "Arquivos da esteira:"
-          find ai-squad -type f \( -name "*.md" -o -name "*.json" \) | sort
-
-          echo ""
-          echo "Agentes por provedor:"
-          echo "  Claude: $(ls .claude/agents/*.md 2>/dev/null | wc -l) arquivos"
-          echo "  OpenCode: $(ls .opencode/prompts/*.md 2>/dev/null | wc -l) arquivos"
-          echo "  GPT: $(ls .gpt/*.md 2>/dev/null | wc -l) arquivos"
-
-  summary:
-    runs-on: ubuntu-latest
-    needs: [validate-runtime, validate-agents, validate-workflow, check-markdown, check-files]
-    if: always()
-    name: Resumo
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "## ✅ CI Concluído"
-          echo ""
-          echo "Pushed on $(date)"
-          echo "Commit: ${{ github.sha }}"
+      - name: Testes
+        run: node --test
