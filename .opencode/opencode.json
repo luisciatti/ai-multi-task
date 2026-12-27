@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "freellmapi": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Freellmapi",
+      "options": {
+        "baseURL": "https://api.freellmapi.com/v1",
+        "apiKey": "{env:FREELLMAPI_API_KEY}"
+      },
+      "models": {
+        "auto": {
+          "name": "Auto (router)"
+        },
+        "claude-sonnet": {
+          "name": "Claude Sonnet (via Freellmapi)"
+        },
+        "gpt": {
+          "name": "GPT (via Freellmapi)"
+        }
+      }
+    }
+  },
+  "agent": {
+    "coordinator": {
+      "description": "Conduz a fila de engenharia da esteira ai-squad: capacidade, autoridade, portões e comunicação com o operador. Nunca faz merge.",
+      "mode": "primary",
+      "model": "freellmapi/auto",
+      "prompt": "{file:./prompts/coordinator.md}"
+    },
+    "developer": {
+      "description": "Implementa um card autorizado em worktree exclusivo com testes e Draft PR para os gates.",
+      "mode": "primary",
+      "model": "freellmapi/auto",
+      "prompt": "{file:./prompts/developer.md}"
+    },
+    "qa": {
+      "description": "Valida independentemente o card inteiro no SHA entregue, com evidências sanitizadas em worktree própria.",
+      "mode": "primary",
+      "model": "freellmapi/auto",
+      "prompt": "{file:./prompts/qa.md}"
+    },
+    "reviewer": {
+      "description": "Code review independente e impeditivo: correção, arquitetura, contratos, testes e segurança.",
+      "mode": "primary",
+      "model": "freellmapi/auto",
+      "prompt": "{file:./prompts/reviewer.md}"
+    }
+  }
+}
