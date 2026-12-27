@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
-const SOURCES = ['ai-squad', '.claude/README.md', '.claude/agents', '.codex', '.opencode', 'AGENTS.md'];
+const SOURCES = ['ai-squad', '.claude/README.md', '.claude/agents', '.codex', '.opencode', 'AGENTS.md', '.worktreeinclude'];
 const RUNTIME = 'ai-squad/runtime.json';
 const CLAUDE_MD = '# CLAUDE.md\n\n@AGENTS.md\n\n## Claude Code\n\n- Inicie a esteira com `claude --agent coordinator`.\n';
 
@@ -69,6 +69,11 @@ function ignoreRuntimeFolder(target) {
   appendFileSync(file, `${text && !text.endsWith('\n') ? '\n' : ''}.agent-runtime/\n`);
 }
 
+function orcaYaml(install) {
+  const setup = install && install !== 'n/a' ? `scripts:\n  setup: ${JSON.stringify(install)}\n` : '';
+  return `# Guia: ai-squad/guides/orca.md\n${setup}defaultTabs:\n  - title: Agente\n  - title: Git\n    command: git status --short --branch\n`;
+}
+
 /** Devolve { created, kept }: caminhos escritos e caminhos preservados no destino. */
 export function installSquad(source, target, configFile) {
   if (!existsSync(join(target, '.git'))) throw new Error(`${target} não é a raiz de um repositório Git`);
@@ -79,6 +84,7 @@ export function installSquad(source, target, configFile) {
     [RUNTIME, `${JSON.stringify(fillPlaceholders(JSON.parse(runtimeText), values), null, 2)}\n`],
     ['AGENTS.md', readFileSync(join(source, 'AGENTS.md'), 'utf8').replace(/^(# AGENTS\.md — ).*/, (_, title) => title + values.PROJECT_NAME)],
     ['CLAUDE.md', CLAUDE_MD],
+    ['orca.yaml', orcaYaml(values.INSTALL_COMMAND)],
   ]);
   const paths = new Set([...SOURCES.flatMap((path) => filesUnder(source, path)), ...generated.keys()]);
 

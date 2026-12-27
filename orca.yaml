@@ -1,0 +1,7 @@
+# Configuração do Orca (https://orca.dev). Guia: ai-squad/guides/orca.md
+scripts:
+  setup: node scripts/squad.mjs check
+defaultTabs:
+  - title: Agente
+  - title: Git
+    command: git status --short --branch

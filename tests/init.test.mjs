@@ -65,6 +65,14 @@ test('chave desconhecida na configuração é recusada antes de escrever', (t) =
   assert.equal(existsSync(join(target, 'ai-squad')), false);
 });
 
+test('orca.yaml do projeto roda o comando de instalação dele', (t) => {
+  const target = newProject(t);
+  const file = join(target, '..', 'config.json');
+  writeFileSync(file, '{"INSTALL_COMMAND": "npm ci"}');
+  installSquad(REPO, target, file);
+  assert.match(readFileSync(join(target, 'orca.yaml'), 'utf8'), /^scripts:\n {2}setup: "npm ci"$/m);
+});
+
 test('pasta que não é repositório Git é recusada', (t) => {
   const target = mkdtempSync(join(tmpdir(), 'squad-nogit-'));
   t.after(() => rmSync(target, { recursive: true, force: true }));
