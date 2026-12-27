@@ -5,11 +5,17 @@ on:
     branches: [main]
     paths:
       - 'ai-squad/**'
-      - 'runtime.json'
+      - 'ai-squad/runtime.json'
       - '.claude/**'
       - '.opencode/**'
       - '.gpt/**'
       - 'AGENTS.md'
+      - 'README.md'
+      - 'PROJECT_PLAN.md'
+      - '.github/workflows/ci.yml'
+
+  push:
+    branches: [main]
 
 jobs:
   validate-runtime:
