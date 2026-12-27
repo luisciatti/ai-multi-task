@@ -103,6 +103,25 @@ export function checkCodex(root) {
   });
 }
 
+export function checkOpenCode(root) {
+  const path = '.opencode/opencode.json';
+  const { data, problem } = readJson(root, path);
+  if (problem) return [problem];
+  return ROLES.flatMap((role) => {
+    const agent = data.agent?.[role];
+    if (!agent) return [error(`${path}: agente ${role} ausente`)];
+    const issues = [];
+    const mode = role === 'coordinator' ? 'primary' : 'subagent';
+    if (agent.mode !== mode) issues.push(error(`${path}: ${role} deve ter mode "${mode}"`));
+    if (GATE_ROLES.includes(role) && agent.permission?.edit !== 'deny') {
+      issues.push(error(`${path}: ${role} deve ter permission.edit "deny"`));
+    }
+    const prompt = agent.prompt?.match(/^\{file:(.+)\}$/)?.[1];
+    if (prompt && !existsSync(join(root, '.opencode', prompt))) issues.push(error(`${path}: prompt ${prompt} ausente`));
+    return issues;
+  });
+}
+
 function markdownFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     if (entry.isDirectory()) return IGNORED_DIRS.has(entry.name) ? [] : markdownFiles(join(directory, entry.name));
@@ -126,6 +145,7 @@ export function checkAll(root, options) {
     ...checkContracts(root),
     ...checkClaude(root),
     ...checkCodex(root),
+    ...checkOpenCode(root),
     ...checkLinks(root),
   ];
 }

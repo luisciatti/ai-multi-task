@@ -49,16 +49,15 @@
     "networkAllowHosts": [
       "{{PACKAGE_REGISTRY_HOSTS}}"
     ],
-    "localHostPorts": [],
+    "localHostPorts": [
+      3001
+    ],
     "networkAllowHostsByEngine": {
       "claude": [
         "api.anthropic.com:443",
         "a-api.anthropic.com:443"
       ],
-      "open-code": [
-        "api.freellmapi.com:443",
-        "freellmapi.com:443"
-      ],
+      "open-code": [],
       "codex": [
         "api.openai.com:443"
       ]

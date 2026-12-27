@@ -35,6 +35,7 @@ Preencha por grupo; mantenha a tabela e `sandbox.localHostPorts` iguais.
 | Frontends, apps e ferramentas visuais | `<portas>` | `<arquivos consultados>` |
 | APIs, jobs e workers | `<portas>` | `<arquivos consultados>` |
 | Infraestrutura local (bancos, cache, filas, e-mail de teste) | `<portas>` | `<arquivos consultados>` |
+| Roteador FreeLLMAPI (engine `open-code`) | `3001` | `.opencode/opencode.json` |
 | Outros serviços locais | `<portas>` | `<arquivos consultados>` |
 
 Portas reservadas para serviços que ainda não fixam a porta em manifesto

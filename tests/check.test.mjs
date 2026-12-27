@@ -57,3 +57,9 @@ test('agente do Codex sem developer_instructions é erro', (t) => {
   const errors = errorsOf(checkAll(root));
   assert.ok(errors.includes('.codex/agents/reviewer.toml: campo obrigatório developer_instructions ausente'));
 });
+
+test('papel do OpenCode que o coordenador não consegue chamar é erro', (t) => {
+  const root = copyRepo(t);
+  edit(root, '.opencode/opencode.json', (text) => text.replace('"mode": "subagent"', '"mode": "primary"'));
+  assert.ok(errorsOf(checkAll(root)).includes('.opencode/opencode.json: developer deve ter mode "subagent"'));
+});
