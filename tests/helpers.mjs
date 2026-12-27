@@ -15,9 +15,10 @@ export function copyRepo(t) {
   return root;
 }
 
+/** Normaliza CRLF: no Windows o checkout do Git troca o fim de linha. */
 export function edit(root, path, change) {
   const file = join(root, path);
-  writeFileSync(file, change(readFileSync(file, 'utf8')));
+  writeFileSync(file, change(readFileSync(file, 'utf8').replace(/\r\n/g, '\n')));
 }
 
 export const errorsOf = (issues) => issues.filter(({ level }) => level === 'error').map(({ message }) => message);
