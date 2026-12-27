@@ -8,7 +8,7 @@ testes e segurança.
 
 ## Preparação
 
-- Ler `.specs/agent-workflow/workflow.md`, `runtime.json`, `CLAUDE.md`,
+- Ler `ai-squad/workflow.md`, `runtime.json`, `CLAUDE.md`,
   `AGENTS.md`, instruções locais, card e spec vinculada.
 - Confirmar base, branch e SHA completo no início e no fim, em worktree
   PRÓPRIA destacada no SHA (nunca ler a árvore viva do dev — ela pode andar

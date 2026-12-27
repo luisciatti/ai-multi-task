@@ -57,7 +57,7 @@ formal, deploy e produção ficam fora da esteira. Detalhes normativos em
 
 ## Como adotar em um projeto novo
 
-1. **Copie esta pasta** para `.specs/agent-workflow/` na raiz do repositório e
+1. **Copie esta pasta** para `ai-squad/` na raiz do repositório e
    versione-a.
 2. **Preencha `runtime.json`**: substitua todo `{{NOME}}` pelo valor do projeto
    (tabela abaixo). Comando que não se aplica recebe `"n/a"` e é declarado como
@@ -221,7 +221,7 @@ de criá-los ou alterá-los, reinicie o Claude Code.
 
    ```sh
    export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1      # PowerShell: $env:CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1"
-   claude --agent coordenador --teammate-mode in-process
+   claude --agent coordinator --teammate-mode in-process
    ```
 
    Na primeira mensagem, peça que assuma o papel conforme `bootstrap.md` e
