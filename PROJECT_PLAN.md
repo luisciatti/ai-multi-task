@@ -11,6 +11,25 @@ Implementar o sistema de estaifa multiagente do `ai-squad` no repositório `ai-m
 
 ---
 
+## Situação
+
+O texto das fases abaixo é o plano original. O que foi feito, e onde difere:
+
+| Fase | Situação | Diferença em relação ao plano |
+|---|---|---|
+| 1. Estrutura base | feita | caminhos dos contratos corrigidos para `ai-squad/` |
+| 2. Codex e OpenCode | feita | `.codex/` fica na raiz, onde o Codex procura; OpenCode usa `.opencode/` |
+| 3. Claude Code | feita | QA e Reviewer com edição bloqueada |
+| 4. Testes | feita | `scripts/squad.mjs` em Node no lugar dos `.sh`, para rodar no Windows |
+| 5 e 7. Vários projetos | feita | cada projeto fica no próprio repositório; aqui só os valores, em `projects/` |
+| 6. GitHub Actions | feita | um workflow só, em Linux e Windows |
+| Painel dos agentes | feita com o Orca | aplicativo próprio descartado, porque já existe pronto |
+
+Falta usar em um projeto real: preencher os valores e passar um card pela
+esteira do início ao fim.
+
+---
+
 ## Arvore de Branches (Git Flow)
 
 ```

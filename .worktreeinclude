@@ -1,0 +1,3 @@
+# Arquivos ignorados pelo Git que o Orca copia para cada worktree nova.
+.env
+.env.local

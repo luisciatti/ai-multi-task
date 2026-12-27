@@ -52,6 +52,7 @@ formal, deploy e produção ficam fora da esteira. Detalhes normativos em
 | `guides/medicao-e-instrumentos.md` | como uma medição falha: controles, sujeito, base, limites de ferramenta |
 | `guides/jira.md` | adaptador do quadro para Jira |
 | `guides/azure-devops.md` | adaptador do quadro para boards do Azure DevOps |
+| `guides/orca.md` | painel e condução dos agentes no aplicativo Orca |
 | `guides/qa-produto-modelo.md` | modelo do guia de QA por produto |
 | `bootstrap.md` | prompt versionado usado na inicialização do coordenador |
 

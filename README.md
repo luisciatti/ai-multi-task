@@ -33,6 +33,7 @@ ai-multi-task/
 ├─ .codex/              # Config Codex (GPT)
 │  ├─ config.toml       # Teto de subagentes
 │  └─ agents/           # developer.toml, qa.toml, reviewer.toml
+├─ orca.yaml            # Configuração do Orca (painel dos agentes)
 ├─ scripts/squad.mjs    # Instala (init) e valida (check) a esteira
 ├─ templates/           # Modelo de valores por projeto
 ├─ projects/            # Valores de cada projeto que usa a esteira
@@ -80,6 +81,12 @@ node scripts/squad.mjs check ../meu-projeto --strict
 ```
 
 Passo a passo em [`projects/README.md`](projects/README.md).
+
+## Ver os agentes trabalhando
+
+O painel não é um aplicativo próprio: usamos o [Orca](https://orca.dev), que é
+gratuito e já conecta Claude Code, Codex e OpenCode. Configuração e cuidados em
+[`ai-squad/guides/orca.md`](ai-squad/guides/orca.md).
 
 ## Fluxo da esteira
 
