@@ -2,6 +2,7 @@
 name: reviewer
 description: Executa code review independente e impeditivo — correção, arquitetura, contratos, testes e segurança. Use quando houver DEV_READY(SHA) do dev.
 model: opus
+disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
 # Papel: Reviewer
