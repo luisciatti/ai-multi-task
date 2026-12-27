@@ -9,7 +9,7 @@ independentes.
 | Provedor | Diretório | Uso |
 |---|---|---|
 | **Claude Code** | `.claude/agents/` | Agentes com modelo Opus |
-| **Codex (GPT)** | `.gpt/` | Configuração Codex CLI |
+| **Codex (GPT)** | `.codex/` | Subagentes do Codex CLI |
 | **OpenCode (Freellmapi)** | `.opencode/` | Router Auto via Freellmapi |
 
 ## Estrutura
@@ -30,9 +30,9 @@ ai-multi-task/
 ├─ .opencode/           # Config OpenCode / Freellmapi
 │  ├─ opencode.json     # Provider Freellmapi, modelos, sandbox
 │  └─ prompts/          # Prompts para cada agente
-├─ .gpt/                # Config GPT / Codex
-│  ├─ config.json       # Provider OpenAI ou Freellmapi
-│  └─ codex.md          # Instruções de boot
+├─ .codex/              # Config Codex (GPT)
+│  ├─ config.toml       # Teto de subagentes
+│  └─ agents/           # developer.toml, qa.toml, reviewer.toml
 ├─ .github/
 │  └─ workflows/
 │     └─ ci.yml          # CI: validação de workflow
@@ -44,15 +44,16 @@ ai-multi-task/
 ### Claude Code
 
 ```bash
-claude
-# O coordinator conduz a fila. Outros papéis são invocados via Task.
+claude --agent coordinator
+# O coordinator conduz a fila e chama os outros papéis como subagentes.
 ```
 
 ### Codex CLI
 
 ```bash
-export OPENAI_API_KEY=...  # ou FREELLMAPI_API_KEY
-codex --config-file .gpt/config.json
+codex login
+codex
+# Peça que assuma o papel Coordenador (ai-squad/roles/coordinator.md).
 ```
 
 ### OpenCode (Freellmapi)
@@ -78,7 +79,7 @@ DISCOVERED -> REFINING -> REFINED -> CLAIM_AUTHORIZED -> CLAIMED
 
 Edite `ai-squad/runtime.json` para:
 - Comandos (`install`, `build`, `test`, etc.)
-- Modelos por papel (`models.claude`, `models.codex`, `models.open-code`, `models.gpt`)
+- Modelos por papel (`models.claude`, `models.codex`, `models.open-code`)
 - Capacidade (`developerWip`, `qaWip`, `reviewerWip`)
 - Hosts permitidos (`networkAllowHostsByEngine`)
 

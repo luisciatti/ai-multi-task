@@ -59,9 +59,6 @@
         "api.freellmapi.com:443",
         "freellmapi.com:443"
       ],
-      "gpt": [
-        "api.openai.com:443"
-      ],
       "codex": [
         "api.openai.com:443"
       ]
@@ -123,12 +120,6 @@
       "developer": "{{OPENCODE_MODEL_DEVELOPER}}",
       "qa": "{{OPENCODE_MODEL_QA}}",
       "reviewer": "{{OPENCODE_MODEL_REVIEWER}}"
-    },
-    "gpt": {
-      "coordinator": "{{GPT_MODEL_COORDINATOR}}",
-      "developer": "{{GPT_MODEL_DEVELOPER}}",
-      "qa": "{{GPT_MODEL_QA}}",
-      "reviewer": "{{GPT_MODEL_REVIEWER}}"
     }
   }
 }

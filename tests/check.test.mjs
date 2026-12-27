@@ -50,3 +50,10 @@ test('QA do Claude sem bloqueio de edição é erro', (t) => {
   const errors = errorsOf(checkAll(root));
   assert.ok(errors.includes('.claude/agents/qa.md: disallowedTools deve bloquear Edit'));
 });
+
+test('agente do Codex sem developer_instructions é erro', (t) => {
+  const root = copyRepo(t);
+  edit(root, '.codex/agents/reviewer.toml', (text) => text.replace('developer_instructions', 'instructions'));
+  const errors = errorsOf(checkAll(root));
+  assert.ok(errors.includes('.codex/agents/reviewer.toml: campo obrigatório developer_instructions ausente'));
+});
